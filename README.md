@@ -1,17 +1,19 @@
 # AMS2 Car Workshop
 
-[Português](README.pt-BR.md) · Part of [AMS2 ideas for Reiza](https://github.com/racing-HRE/ams2-ideas-for-reiza)
+[Português](README.pt-BR.md)
 
-What an in-game car workshop could look like in Automobilista 2: pick a car, move a few sliders, race it with friends. This repository has only the idea, the screens and what we learned. **There is no code and no download**, because the prototype changes the game's own files.
+What an in-game car workshop could look like in Automobilista 2: pick a car, move a few sliders, race it with friends. This repository has only the idea, the screens and what I learned. **There is no code and no download**, because the prototype changes the game's own files.
+
+> **Interested?** The prototype already changes original cars in the game. I can show it in detail and send it for testing, especially to someone at Reiza. [Open an issue](https://github.com/racing-HRE/ams2-car-workshop/issues) and we take it from there.
 
 ![Editing a car](docs/img/editar.png)
 
-## What we built and why
+## What I built and why
 
 | What | Why |
 |---|---|
 | **Create a copy** of a car, with its own name in the game's list, or **change the original** | A group of friends wanted a 226 hp Chevette for a laugh, without losing the normal one |
-| **Six sliders in plain language**: power, weight, height of the weight, weight on the rear, air resistance and tyre grip. Each one says what it does to the car | Editing physics files means learning dozens of technical fields. Our group has people over 60 and people on modest PCs |
+| **Six sliders in plain language**: power, weight, height of the weight, weight on the rear, air resistance and tyre grip. Each one says what it does to the car | Editing physics files means learning dozens of technical fields. My group has people over 60 and people on modest PCs |
 | **Power curve** redrawn while you move the slider | You see the result before you try it on track |
 | **Several setups per car**, on and off with a switch | To have the "light Opala" and the "Opala for beginners" at hand |
 | **Send to friends**: one file, one button | Everyone in the lobby needs the same car, and nobody can be left out for not knowing where to copy a file |
@@ -21,7 +23,7 @@ What an in-game car workshop could look like in Automobilista 2: pick a car, mov
 
 ![Choosing the car](docs/img/escolher.png)
 
-## What we learned
+## What I learned
 
 - Changing an original car worked in the game. The copy, the online lobby and the tyre grip have not been tested on track yet.
 - A copied car takes about 2 MB, because it reuses the original's 3D model and sounds.
@@ -34,6 +36,10 @@ What an in-game car workshop could look like in Automobilista 2: pick a car, mov
 4. **An official place for community cars**, with a check that everyone in the lobby has the same version.
 
 This would keep the changes inside the game's own rules: no altered files, no risk to ranked sessions and nothing to uninstall.
+
+## Talk to me
+
+The idea is mine, made for my group of friends, and I would like to help bring something like this to the game: explain how each setting affects the car, show what went wrong, and adapt the screens. To see more or to receive the prototype for testing, [open an issue](https://github.com/racing-HRE/ams2-car-workshop/issues) in English or Portuguese.
 
 ## Licence
 

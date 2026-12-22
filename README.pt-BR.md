@@ -2,28 +2,24 @@
 
 [English](README.md)
 
-Como poderia ser uma oficina de carros dentro do Automobilista 2: escolher um carro, mexer em alguns controles e correr com os amigos. Este repositório tem só a ideia, as telas e o que aprendi. **Não há código nem download**, porque o protótipo altera arquivos do próprio jogo.
+Protótipo de uma oficina de carros para o Automobilista 2: escolher um carro, ajustar alguns controles e correr com amigos. Este repositório tem a ideia e as telas. **Não há código nem download**, porque o protótipo altera arquivos do próprio jogo.
 
-> **Tem interesse?** O protótipo já altera carros originais no jogo. Posso mostrar em detalhes e enviar para teste, principalmente se você for da Reiza. [Abra uma issue](https://github.com/racing-HRE/ams2-car-workshop/issues) e a gente conversa.
+> Para ver mais detalhes ou receber o protótipo para teste, [abra uma issue](https://github.com/racing-HRE/ams2-car-workshop/issues).
 
-## Como começou
+## O que resolve
 
-Começou com um Chevette de 226 hp. Eu e os meus amigos queríamos correr com um, de brincadeira, e descobrimos o que isso exige: abrir arquivos de física com dezenas de campos técnicos, mudar os certos e fazer todo mundo do lobby copiar os mesmos arquivos para o mesmo lugar. No meu grupo há gente com mais de 60 anos e gente com PC modesto. Daquele jeito, muita gente ia ficar de fora.
+Criar um carro com ajustes próprios exige editar arquivos de física com dezenas de campos técnicos e instalar os mesmos arquivos em todos os PCs do lobby. A oficina reduz isso a uma tela com seis controles e um arquivo para enviar aos outros pilotos.
 
-Então a oficina esconde tudo isso. Você escolhe um carro, mexe em seis controles e aperta um botão. Cada controle diz em português claro o que muda no carro, e quem recebe também só aperta um botão.
+## Recursos
 
-A primeira versão congelou o jogo assim que selecionei o carro alterado. Os arquivos estavam certos, mas o jogo espera por eles numa certa ordem, e um tinha ido parar no lugar errado. Desde então, todo teste inclui devolver tudo exatamente como estava.
-
-## O que ele faz
-
-| O quê | Por quê |
+| Recurso | Descrição |
 |---|---|
-| **Criar uma cópia** de um carro, com nome próprio na lista do jogo, ou **alterar o original** | Um grupo de amigos queria um Chevette de 226 hp por diversão, sem perder o normal |
-| **Seis controles em linguagem simples**: potência, peso, altura do peso, peso na traseira, resistência do ar e aderência dos pneus. Cada um diz o que muda no carro | Editar arquivos de física exige aprender dezenas de campos técnicos. No meu grupo há gente com mais de 60 anos e gente com PC modesto |
-| **Curva de potência** redesenhada enquanto você mexe | Dá para ver o resultado antes de ir para a pista |
-| **Várias configurações por carro**, ligadas e desligadas numa chave | Para ter à mão o "Opala leve" e o "Opala para iniciantes" |
-| **Enviar a amigos**: um arquivo, um botão | Todo mundo no lobby precisa ter o mesmo carro, e ninguém pode ficar de fora por não saber onde copiar um arquivo |
-| **Desfazer tudo** | O jogo volta a ficar exatamente como estava |
+| **Cópia ou original** | Cria uma cópia do carro, com nome próprio na lista do jogo, ou altera o original |
+| **Seis controles** | Potência, peso, altura do peso, peso na traseira, resistência do ar e aderência dos pneus, cada um com a descrição do efeito no carro |
+| **Curva de potência** | Redesenhada a cada ajuste |
+| **Várias configurações por carro** | Cada uma com a própria chave para ativar e desativar |
+| **Enviar a amigos** | Gera um arquivo único que instala o carro com um botão |
+| **Desfazer** | Devolve os arquivos originais do jogo |
 
 ## Como funciona, passo a passo
 
@@ -39,12 +35,12 @@ A primeira versão congelou o jogo assim que selecionei o carro alterado. Os arq
 
 ![Configurações salvas, cada uma com a sua chave](docs/img/lista.png)
 
-## O que aprendi
+## Situação
 
 - Alterar um carro original funcionou no jogo. A cópia, o lobby online e a aderência dos pneus ainda não foram testados na pista.
 - Um carro copiado ocupa cerca de 2 MB, porque reaproveita o modelo 3D e os sons do original.
 
-## O que a Reiza poderia levar para o jogo base
+## Sugestões para o jogo base
 
 1. **Carros personalizados em lobbies privados**: o anfitrião escolhe um carro, mexe em controles como estes e todos recebem os ajustes ao entrar. Seria um pequeno bloco de números enviado pelo anfitrião, sem arquivo para instalar.
 2. **Escala de potência, peso e aderência por carro nas configurações do servidor**, visível para quem entra. O servidor dedicado já aceita arquivos de lastro, potência e arrasto; faltam uma tela e mostrar isso ao piloto.
@@ -52,10 +48,6 @@ A primeira versão congelou o jogo assim que selecionei o carro alterado. Os arq
 4. **Um lugar oficial para carros da comunidade**, com a conferência de que todos no lobby têm a mesma versão.
 
 Assim as mudanças ficariam dentro das regras do próprio jogo: sem arquivo alterado, sem risco para as sessões ranqueadas e sem nada para desinstalar.
-
-## Fale comigo
-
-A ideia é minha, pensada para o meu grupo de amigos, e eu gostaria de ajudar a levar algo assim para o jogo: explicar o que cada ajuste muda no carro, mostrar o que deu errado e adaptar as telas. Para ver mais ou receber o protótipo para teste, [abra uma issue](https://github.com/racing-HRE/ams2-car-workshop/issues) em português ou inglês.
 
 ## Licença
 

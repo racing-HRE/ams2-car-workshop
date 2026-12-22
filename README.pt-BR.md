@@ -6,9 +6,21 @@ Como poderia ser uma oficina de carros dentro do Automobilista 2: escolher um ca
 
 > **Tem interesse?** O protótipo já altera carros originais no jogo. Posso mostrar em detalhes e enviar para teste, principalmente se você for da Reiza. [Abra uma issue](https://github.com/racing-HRE/ams2-car-workshop/issues) e a gente conversa.
 
-![Editando um carro](docs/img/editar.png)
+## O problema
 
-## O que fiz e por quê
+Um grupo de amigos queria correr com um carro diferente, por diversão, como um Chevette de 226 hp. Hoje isso exige editar arquivos de física com dezenas de campos técnicos, e todo mundo no lobby precisa copiar os mesmos arquivos para o lugar certo. No meu grupo há gente com mais de 60 anos e gente com PC modesto, e ninguém deveria ficar de fora por isso.
+
+## A solução
+
+Reduzir tudo a escolher um carro, mexer em seis controles e apertar um botão, para quem cria e para quem recebe.
+
+## Como construí
+
+Um programa de Windows lê os carros do jogo instalado e mostra os valores que importam, cada um com uma frase sobre o que muda. Quando uma configuração é ativada, ele grava os valores novos no jogo; quando é desativada, devolve os arquivos originais. Para os amigos, ele cria um arquivo pequeno que faz o mesmo com um botão.
+
+O difícil foi devolver tudo exatamente como estava. A primeira versão congelava o jogo ao selecionar o carro, porque o jogo exige os arquivos numa certa ordem; a seguinte respeitou essa ordem e funcionou.
+
+## O que ele faz
 
 | O quê | Por quê |
 |---|---|
@@ -19,9 +31,19 @@ Como poderia ser uma oficina de carros dentro do Automobilista 2: escolher um ca
 | **Enviar a amigos**: um arquivo, um botão | Todo mundo no lobby precisa ter o mesmo carro, e ninguém pode ficar de fora por não saber onde copiar um arquivo |
 | **Desfazer tudo** | O jogo volta a ficar exatamente como estava |
 
-![Configurações salvas](docs/img/lista.png)
+## Como funciona, passo a passo
+
+**1. Escolha um carro.** São os 536 do jogo, com busca e filtro por categoria. Cada cartão traz a classe, a potência e o peso.
 
 ![Escolhendo o carro](docs/img/escolher.png)
+
+**2. Mexa nos controles.** Aqui, um Chevette vai de 113 para 226 hp e perde 50 kg. A marca em cada controle é o valor original, e o gráfico mostra a curva de potência original em cinza e a nova em azul. À esquerda, você escolhe entre criar uma cópia e alterar o original.
+
+![Editando um Chevette: potência dobrada e peso menor](docs/img/editar.png)
+
+**3. Ative, ou envie a amigos.** Cada configuração salva tem uma chave para pôr no jogo ou tirar. **Enviar a amigos** cria um arquivo só, com um botão para instalar.
+
+![Configurações salvas, cada uma com a sua chave](docs/img/lista.png)
 
 ## O que aprendi
 

@@ -6,9 +6,21 @@ What an in-game car workshop could look like in Automobilista 2: pick a car, mov
 
 > **Interested?** The prototype already changes original cars in the game. I can show it in detail and send it for testing, especially to someone at Reiza. [Open an issue](https://github.com/racing-HRE/ams2-car-workshop/issues) and we take it from there.
 
-![Editing a car](docs/img/editar.png)
+## The problem
 
-## What I built and why
+A group of friends wanted to race an odd car for fun, such as a Chevette with 226 hp. Today that means editing physics files with dozens of technical fields, and everyone in the lobby has to copy the same files to the right place. In my group there are people over 60 and people on modest PCs, and nobody should be left out for that.
+
+## The solution
+
+Reduce it to choosing a car, moving six sliders and pressing one button, for whoever creates and for whoever receives.
+
+## How I built it
+
+A Windows program reads the cars of the installed game and shows the values that matter, each with a sentence about what it changes. When a setup is turned on, it writes the new values to the game; when it is turned off, it puts the original files back. For friends, it creates one small file that does the same with one button.
+
+The hard part was putting everything back exactly as it was. The first version froze the game when the car was selected, because the game requires the files in a certain order; the next one respected that order and worked.
+
+## What it does
 
 | What | Why |
 |---|---|
@@ -19,9 +31,21 @@ What an in-game car workshop could look like in Automobilista 2: pick a car, mov
 | **Send to friends**: one file, one button | Everyone in the lobby needs the same car, and nobody can be left out for not knowing where to copy a file |
 | **Undo everything** | The game goes back to exactly how it was |
 
-![Saved setups](docs/img/lista.png)
+## How it works, step by step
+
+The screens are in Brazilian Portuguese.
+
+**1. Choose a car.** The 536 cars in the game, with search and category filter. Each card has the class, the power and the weight.
 
 ![Choosing the car](docs/img/escolher.png)
+
+**2. Move the sliders.** Here a Chevette goes from 113 to 226 hp and loses 50 kg. The mark on each slider is the original value, and the graph shows the original power curve in grey and the new one in blue. On the left you choose between creating a copy and changing the original.
+
+![Editing a Chevette: power doubled, weight reduced](docs/img/editar.png)
+
+**3. Turn it on, or send it to friends.** Each saved setup has a switch to put it in the game or take it out. **Enviar a amigos** (send to friends) creates a single file with one button to install.
+
+![Saved setups, each with its switch](docs/img/lista.png)
 
 ## What I learned
 

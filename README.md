@@ -6,19 +6,13 @@ What an in-game car workshop could look like in Automobilista 2: pick a car, mov
 
 > **Interested?** The prototype already changes original cars in the game. I can show it in detail and send it for testing, especially to someone at Reiza. [Open an issue](https://github.com/racing-HRE/ams2-car-workshop/issues) and we take it from there.
 
-## The problem
+## How it started
 
-A group of friends wanted to race an odd car for fun, such as a Chevette with 226 hp. Today that means editing physics files with dozens of technical fields, and everyone in the lobby has to copy the same files to the right place. In my group there are people over 60 and people on modest PCs, and nobody should be left out for that.
+It began with a 226 hp Chevette. My friends and I wanted to race one, for a laugh, and found out what that takes: opening physics files with dozens of technical fields, changing the right ones, and getting everyone in the lobby to copy the same files to the same place. In my group there are people over 60 and people on modest PCs. That way, a lot of people would have been left out.
 
-## The solution
+So the workshop hides all of that. You pick a car, move six sliders and press a button. Each slider says what it does to the car in plain words, and whoever receives the car presses one button too.
 
-Reduce it to choosing a car, moving six sliders and pressing one button, for whoever creates and for whoever receives.
-
-## How I built it
-
-A Windows program reads the cars of the installed game and shows the values that matter, each with a sentence about what it changes. When a setup is turned on, it writes the new values to the game; when it is turned off, it puts the original files back. For friends, it creates one small file that does the same with one button.
-
-The hard part was putting everything back exactly as it was. The first version froze the game when the car was selected, because the game requires the files in a certain order; the next one respected that order and worked.
+The first version froze the game as soon as I selected the changed car. The files were right, but the game expects them in a certain order, and one of them had ended up in the wrong place. Since then, every test includes putting everything back exactly as it was.
 
 ## What it does
 

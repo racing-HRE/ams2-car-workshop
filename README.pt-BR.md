@@ -6,19 +6,13 @@ Como poderia ser uma oficina de carros dentro do Automobilista 2: escolher um ca
 
 > **Tem interesse?** O protótipo já altera carros originais no jogo. Posso mostrar em detalhes e enviar para teste, principalmente se você for da Reiza. [Abra uma issue](https://github.com/racing-HRE/ams2-car-workshop/issues) e a gente conversa.
 
-## O problema
+## Como começou
 
-Um grupo de amigos queria correr com um carro diferente, por diversão, como um Chevette de 226 hp. Hoje isso exige editar arquivos de física com dezenas de campos técnicos, e todo mundo no lobby precisa copiar os mesmos arquivos para o lugar certo. No meu grupo há gente com mais de 60 anos e gente com PC modesto, e ninguém deveria ficar de fora por isso.
+Começou com um Chevette de 226 hp. Eu e os meus amigos queríamos correr com um, de brincadeira, e descobrimos o que isso exige: abrir arquivos de física com dezenas de campos técnicos, mudar os certos e fazer todo mundo do lobby copiar os mesmos arquivos para o mesmo lugar. No meu grupo há gente com mais de 60 anos e gente com PC modesto. Daquele jeito, muita gente ia ficar de fora.
 
-## A solução
+Então a oficina esconde tudo isso. Você escolhe um carro, mexe em seis controles e aperta um botão. Cada controle diz em português claro o que muda no carro, e quem recebe também só aperta um botão.
 
-Reduzir tudo a escolher um carro, mexer em seis controles e apertar um botão, para quem cria e para quem recebe.
-
-## Como construí
-
-Um programa de Windows lê os carros do jogo instalado e mostra os valores que importam, cada um com uma frase sobre o que muda. Quando uma configuração é ativada, ele grava os valores novos no jogo; quando é desativada, devolve os arquivos originais. Para os amigos, ele cria um arquivo pequeno que faz o mesmo com um botão.
-
-O difícil foi devolver tudo exatamente como estava. A primeira versão congelava o jogo ao selecionar o carro, porque o jogo exige os arquivos numa certa ordem; a seguinte respeitou essa ordem e funcionou.
+A primeira versão congelou o jogo assim que selecionei o carro alterado. Os arquivos estavam certos, mas o jogo espera por eles numa certa ordem, e um tinha ido parar no lugar errado. Desde então, todo teste inclui devolver tudo exatamente como estava.
 
 ## O que ele faz
 

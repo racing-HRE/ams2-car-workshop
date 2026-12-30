@@ -41,8 +41,7 @@ Making a car with custom settings means editing physics files with dozens of tec
 
 ## Status
 
-- Changing an original car, tire grip and brake force worked on track. Downforce has not been confirmed on track yet.
-- The copy and the online lobby have not been tested in the game yet.
+- Tested in the game: changed originals, copied cars, tire grip, brake force, downforce and the online lobby.
 - A copied car takes about 2 MB, because it reuses the original's 3D model and sounds.
 
 ## Build it

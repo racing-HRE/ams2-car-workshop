@@ -43,8 +43,7 @@ As telas do programa são em inglês.
 
 ## Situação
 
-- Alterar um carro original, a aderência dos pneus e a força do freio funcionaram na pista. A pressão do ar ainda não foi confirmada na pista.
-- A cópia e o lobby online ainda não foram testados no jogo.
+- Testado no jogo: originais alterados, carros copiados, aderência dos pneus, força do freio, pressão do ar e lobby online.
 - Um carro copiado ocupa cerca de 2 MB, porque reaproveita o modelo 3D e os sons do original.
 
 ## Como compilar

@@ -1,0 +1,8 @@
+using System; using System.IO; using System.Linq; using System.Text; using System.Collections.Generic; using System.Reflection;
+class AllCars { static void Main(string[] a){ Game j=new Game(a[0]);
+ if(a.Length>1&&a[1]=="show"){ foreach(string pk in new[]{@"Pakfiles\PHYSICSMENU.bff",@"Pakfiles\Vehicles\Chevette.bff"}){ Package p=new Package(Path.Combine(a[0],pk)); string n=@"vehicles\physics\chassis\"+j.Cars().First(x=>x.FileName=="Chevette").Chassis+".cdfbin"; Console.WriteLine(pk+": "+string.Join(",",Physics.Brakes(p.Read(n)).Select(v=>v.V.ToString()).ToArray())+" checksums "+p.ChecksumsMatch()+" order "+p.InOrder()); } return; }
+ MethodInfo fi=typeof(Game).GetMethod("BuildPhysics",BindingFlags.NonPublic|BindingFlags.Instance); Package m=j.Clean(@"Pakfiles\PHYSICSMENU.bff"); int n0=0; StringBuilder s=new StringBuilder(); HashSet<string> done=new HashSet<string>(StringComparer.OrdinalIgnoreCase); Dictionary<double,int> mx=new Dictionary<double,int>();
+ foreach(BaseCar c in j.Cars()){ int q; mx.TryGetValue(c.MaxBrake,out q); mx[c.MaxBrake]=q+1; if(!done.Add(c.Chassis)) continue;
+  Project p=new Project{name="T1",baseCar=c.FileName,mode="original",power=100,kg=Math.Round(c.Kg),cg=Math.Round(c.Cg*100),rear=Math.Round(c.Rear*100),drag=Math.Round(c.Drag*100),grip=100,brake=c.MaxBrake}; j.Validate(p); object[] drag={p,c,23,null,null}; fi.Invoke(j,drag);
+  string f=c.Chassis.ToLower()+".cdfbin"; File.WriteAllBytes("brakes0/"+f,m.Read(@"vehicles\physics\chassis\"+f)); File.WriteAllBytes("brakes1/"+f,(byte[])drag[4]); s.AppendLine(f+"\t"+c.MaxBrake); n0++; }
+ File.WriteAllText("limits.tsv",s.ToString()); Console.WriteLine(n0+" chassis; limits: "+string.Join(", ",mx.OrderBy(x=>x.Key).Select(x=>x.Key+"%="+x.Value).ToArray())); } }

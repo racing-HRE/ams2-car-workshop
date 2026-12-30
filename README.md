@@ -4,7 +4,7 @@
 
 A car workshop for Automobilista 2: pick a car, adjust a few sliders and race with friends. It changes the game's own files and can put the originals back.
 
-**[Download OficinaAMS2.exe](https://github.com/racing-HRE/ams2-car-workshop/releases/latest/download/OficinaAMS2.exe)** and read the **[user manual (PDF)](docs/USER-MANUAL.pdf)**.
+**[Download CarWorkshop.exe](https://github.com/racing-HRE/ams2-car-workshop/releases/latest/download/CarWorkshop.exe)** and read the **[user manual (PDF)](docs/USER-MANUAL.pdf)**.
 
 There is nothing to install: close AMS2 and open the file. Windows may say it protected the PC, because the file isn't signed. To open it, click **More info**, then **Run anyway**.
 
@@ -49,22 +49,21 @@ Making a car with custom settings means editing physics files with dozens of tec
 To build the program from the code, you need Windows 10 or 11 and nothing else: the script uses the C# compiler that comes with Windows.
 
 1. Download or clone this repository.
-2. In PowerShell, run `.\compilar.ps1`. It creates `OficinaAMS2.exe`.
+2. In PowerShell, run `.\build.ps1`. It creates `CarWorkshop.exe`.
 
 ## Code
 
-Comments and most names in the code are in Portuguese. The program's screens are in English.
-
 | Path | Contents |
 |---|---|
-| `src/Programa.cs` | Local server, the window friends see and the start of the program |
-| `src/Jogo.cs` | Finds the game, lists the cars, creates copies and changes originals |
-| `src/Fisica.cs` | Chassis and engine files: power, weight, drag, brakes and downforce |
-| `src/Pneus.cs` | `tire.bin`, where the tire grip is |
-| `src/Pacote.cs` | Reads and writes the game's `.bff` packages |
-| `src/Chaves.cs` | The keys of the `.bff` packages, published by PCarsTools |
+| `src/Program.cs` | Local server, the window friends see and the start of the program |
+| `src/Game.cs` | Finds the game, lists the cars, creates copies and changes originals |
+| `src/Physics.cs` | Chassis and engine files: power, weight, drag, brakes and downforce |
+| `src/Tires.cs` | `tire.bin`, where the tire grip is |
+| `src/Package.cs` | Reads and writes the game's `.bff` packages |
+| `src/PackageKeys.cs` | The keys of the `.bff` packages, published by PCarsTools |
+| `src/SavedFormat.cs` | Names used in the saved files. They are in Portuguese since the first version and stay that way so existing configurations keep working |
 | `web/` | The program's screen |
-| `testes/` | Tests. They run on a copy of the game's folder, never on the real one |
+| `tests/` | Tests. They run on a copy of the game's folder, never on the real one |
 | `docs/` | User manual and the script that builds its PDF |
 
 ## Suggestions for the base game

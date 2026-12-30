@@ -1,5 +1,5 @@
-// Chaves dos pacotes do motor Madness, do projeto aberto PCarsTools (Nenkai, licenca MIT).
-static class Chaves
+// Keys of the Madness engine packages, from the open source project PCarsTools (Nenkai, MIT licence).
+static class PackageKeys
 {
     public static readonly string[] Hex = {
         "4e355b5a2958445e777b31755f625d3f324048544134",

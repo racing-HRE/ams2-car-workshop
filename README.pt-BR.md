@@ -4,7 +4,7 @@
 
 Uma oficina de carros para o Automobilista 2: escolher um carro, ajustar alguns controles e correr com amigos. Ela altera arquivos do próprio jogo e consegue devolver os originais.
 
-**[Baixar o OficinaAMS2.exe](https://github.com/racing-HRE/ams2-car-workshop/releases/latest/download/OficinaAMS2.exe)** e ler o **[manual de uso (PDF, em inglês)](docs/USER-MANUAL.pdf)**.
+**[Baixar o CarWorkshop.exe](https://github.com/racing-HRE/ams2-car-workshop/releases/latest/download/CarWorkshop.exe)** e ler o **[manual de uso (PDF, em inglês)](docs/USER-MANUAL.pdf)**.
 
 Não precisa instalar: feche o AMS2 e abra o arquivo. O Windows pode avisar que protegeu o PC, porque o arquivo não é assinado. Para abrir, clique em **Mais informações** e depois em **Executar assim mesmo**.
 
@@ -51,20 +51,23 @@ As telas do programa são em inglês.
 Para criar o programa a partir do código, basta o Windows 10 ou 11: o script usa o compilador C# que já vem no Windows.
 
 1. Baixe ou clone este repositório.
-2. No PowerShell, rode `.\compilar.ps1`. Ele cria o `OficinaAMS2.exe`.
+2. No PowerShell, rode `.\build.ps1`. Ele cria o `CarWorkshop.exe`.
 
 ## Código
 
+O código e os comentários estão em inglês.
+
 | Caminho | Conteúdo |
 |---|---|
-| `src/Programa.cs` | Servidor local, a janela que os amigos veem e o início do programa |
-| `src/Jogo.cs` | Acha o jogo, lista os carros, cria cópias e altera originais |
-| `src/Fisica.cs` | Arquivos de chassi e motor: potência, peso, arrasto, freios e pressão do ar |
-| `src/Pneus.cs` | `tire.bin`, onde fica a aderência dos pneus |
-| `src/Pacote.cs` | Lê e grava os pacotes `.bff` do jogo |
-| `src/Chaves.cs` | As chaves dos pacotes `.bff`, publicadas pelo PCarsTools |
+| `src/Program.cs` | Servidor local, a janela que os amigos veem e o início do programa |
+| `src/Game.cs` | Acha o jogo, lista os carros, cria cópias e altera originais |
+| `src/Physics.cs` | Arquivos de chassi e motor: potência, peso, arrasto, freios e pressão do ar |
+| `src/Tires.cs` | `tire.bin`, onde fica a aderência dos pneus |
+| `src/Package.cs` | Lê e grava os pacotes `.bff` do jogo |
+| `src/PackageKeys.cs` | As chaves dos pacotes `.bff`, publicadas pelo PCarsTools |
+| `src/SavedFormat.cs` | Nomes usados nos arquivos salvos. Estão em português desde a primeira versão e continuam assim para as configurações existentes funcionarem |
 | `web/` | A tela do programa |
-| `testes/` | Testes. Rodam numa cópia da pasta do jogo, nunca na de verdade |
+| `tests/` | Testes. Rodam numa cópia da pasta do jogo, nunca na de verdade |
 | `docs/` | Manual de uso e o script que gera o PDF |
 
 ## Sugestões para o jogo base

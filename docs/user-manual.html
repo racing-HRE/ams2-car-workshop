@@ -12,23 +12,23 @@ ol{list-style:none;margin:0 0 20px;padding:0;counter-reset:n}ol li{counter-incre
 b{font-weight:600;color:#fff}code{font:16px Consolas,monospace;background:#0b0d10;border:1px solid var(--line);border-radius:5px;padding:0 6px;overflow-wrap:anywhere}
 img{display:block;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:0 auto}
 table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--dim);font-weight:400;font-size:16px}th,td{padding:6px 16px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child,th:last-child{padding-right:0}td:first-child{font-weight:600}
-.nw{white-space:nowrap}.aviso{background:#2a2410;border:1px solid #6d5a1b;border-radius:8px;padding:14px 18px;margin:18px 0}.aviso p:last-child{margin:0}
+.nw{white-space:nowrap}.notice{background:#2a2410;border:1px solid #6d5a1b;border-radius:8px;padding:14px 18px;margin:18px 0}.notice p:last-child{margin:0}
 @media print{.pg{height:297mm;overflow:hidden;break-after:page}.pg:last-child{break-after:auto}}
-@media(max-width:700px){.pg{padding:24px 16px}.larga{overflow-x:auto}h1{font-size:36px}}
+@media(max-width:700px){.pg{padding:24px 16px}.wide{overflow-x:auto}h1{font-size:36px}}
 </style></head><body>
 
 <section class="pg" id="start"><h1>Car Workshop</h1>
-<p class="sub">Change how a car drives in Automobilista 2, or add a changed copy of it to the game. User manual for version 1.9.</p>
+<p class="sub">Change how a car drives in Automobilista 2, or add a changed copy of it to the game. User manual for version 1.9.1.</p>
 <h2>Change your first car</h2>
 <ol>
 <li><b>Close AMS2.</b> Car Workshop can’t change the game while it is running.</li>
-<li>Open <code>OficinaAMS2.exe</code>. If it can’t find the game, it asks for the folder where AMS2 is installed.</li>
+<li>Open <code>CarWorkshop.exe</code>. If it can’t find the game, it asks for the folder where AMS2 is installed.</li>
 <li>Click <b>New configuration</b> and choose a car.</li>
 <li>Choose <b>Create a copy</b> or <b>Change the original</b>, type a name and move the sliders.</li>
 <li>Click <b>Save and activate</b>, then open AMS2.</li>
 </ol>
 <img src="manual-images/list.png" alt="The configuration list, with one active car and two inactive ones" style="width:158mm">
-<div class="aviso"><p><b>Before you race online,</b> turn off every configuration the other drivers don’t have. <b>Deactivate all</b> turns them all off at once.</p></div>
+<div class="notice"><p><b>Before you race online,</b> turn off every configuration the other drivers don’t have. <b>Deactivate all</b> turns them all off at once.</p></div>
 </section>
 
 <section class="pg" id="modes"><h2>Copy or original?</h2>
@@ -44,7 +44,7 @@ table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--dim);fo
 </section>
 
 <section class="pg" id="sliders"><h2>What each slider does</h2>
-<div class="larga"><table><tr><th>Slider</th><th>When you raise it</th><th>Range</th></tr>
+<div class="wide"><table><tr><th>Slider</th><th>When you raise it</th><th>Range</th></tr>
 <tr><td class="nw">Power</td><td>Faster acceleration and top speed. Turbo cars show a percentage instead of hp.</td><td>25% to 400% of the original</td></tr>
 <tr><td>Weight</td><td>Slower acceleration, longer braking and less speed in corners</td><td>40% to 250% of the original</td></tr>
 <tr><td>Center of gravity height</td><td>More body roll. The car can tip over in fast corners.</td><td>10 cm to twice the original, or 120 cm if that is more</td></tr>
@@ -72,7 +72,7 @@ table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--dim);fo
 <li>Click <b>Add to the game</b>, wait for “Done” and open AMS2.</li>
 <li>After the event, close AMS2, open the file again and click <b>Remove from the game</b>.</li></ol>
 <img src="manual-images/friend.png" alt="The window your friends see, with the button Add to the game" style="width:96mm">
-<div class="aviso"><p>Windows may say it protected the PC, because the file isn’t signed. If it came from someone you trust, click <b>More info</b>, then <b>Run anyway</b>.</p></div>
+<div class="notice"><p>Windows may say it protected the PC, because the file isn’t signed. If it came from someone you trust, click <b>More info</b>, then <b>Run anyway</b>.</p></div>
 <h3>Your list</h3>
 <table><tr><td class="nw">Active / Inactive</td><td>Puts the configuration in the game or takes it out. Your settings stay saved.</td></tr>
 <tr><td class="nw">Save as new</td><td>On the edit screen, keeps the old configuration and saves this one separately</td></tr>

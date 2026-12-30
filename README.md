@@ -31,9 +31,9 @@ Making a car with custom settings means editing physics files with dozens of tec
 
 ![Choosing the car](docs/manual-images/choose.png)
 
-**2. Move the sliders.** Here a Chevette goes from 113 to 158 hp, with more tire grip, brake force and downforce. The mark on each slider is the original value, and the graph shows the original power curve in grey and the new one in blue.
+**2. Move the sliders.** Here a Porsche 992 GT3 R goes from 521 to 729 hp and loses 90 kg, with more tire grip, brake force and downforce. The mark on each slider is the original value, and the graph shows the original power curve in grey and the new one in blue.
 
-![Editing a Chevette](docs/manual-images/edit.png)
+![Editing a Porsche 992 GT3 R](docs/manual-images/edit.png)
 
 **3. Turn it on, or send it to friends.** Each saved configuration has a switch to put it in the game or take it out. **Send to friends** creates a single file with one button to install.
 

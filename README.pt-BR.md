@@ -33,9 +33,9 @@ As telas do programa são em inglês.
 
 ![Escolhendo o carro](docs/manual-images/choose.png)
 
-**2. Mexa nos controles.** Aqui, um Chevette vai de 113 para 158 hp, com mais aderência, força do freio e pressão do ar. A marca em cada controle é o valor original, e o gráfico mostra a curva de potência original em cinza e a nova em azul.
+**2. Mexa nos controles.** Aqui, um Porsche 992 GT3 R vai de 521 para 729 hp e perde 90 kg, com mais aderência, força do freio e pressão do ar. A marca em cada controle é o valor original, e o gráfico mostra a curva de potência original em cinza e a nova em azul.
 
-![Editando um Chevette](docs/manual-images/edit.png)
+![Editando um Porsche 992 GT3 R](docs/manual-images/edit.png)
 
 **3. Ative, ou envie a amigos.** Cada configuração salva tem uma chave para pôr no jogo ou tirar. **Send to friends** (enviar a amigos) cria um arquivo só, com um botão para instalar.
 

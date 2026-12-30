@@ -16,7 +16,7 @@ using System.Web.Script.Serialization;
 #if !HUB
 [assembly: AssemblyTitle("AMS2 Car Workshop")]
 [assembly: AssemblyProduct("AMS2 Car Workshop")]
-[assembly: AssemblyVersion("1.9.1.0")]
+[assembly: AssemblyVersion("1.9.2.0")]
 #endif
 
 class Store

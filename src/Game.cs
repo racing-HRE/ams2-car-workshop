@@ -45,13 +45,23 @@ class Game
         string steam = Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", null) as string; if (steam == null) return null;
         List<string> libs = new List<string>(); libs.Add(steam); string v = Path.Combine(steam, @"steamapps\libraryfolders.vdf");
         if (File.Exists(v)) foreach (Match m in Regex.Matches(File.ReadAllText(v), "\"path\"\\s+\"([^\"]+)\"")) libs.Add(m.Groups[1].Value.Replace(@"\\", @"\"));
-        foreach (string l in libs) { string p = Path.Combine(l.Replace('/', '\\'), @"steamapps\common\Automobilista 2"); if (File.Exists(Path.Combine(p, Boot))) return p; }
-        return null;
+        List<string> found = libs.Select(l => Path.Combine(l.Replace('/', '\\'), @"steamapps\common\Automobilista 2")).Where(p => File.Exists(Path.Combine(p, Boot))).ToList();
+        return found.FirstOrDefault(p => File.Exists(Path.Combine(p, Persist)) && File.Exists(Path.Combine(p, Menu))) ?? found.FirstOrDefault(); // a leftover folder in another Steam library may be incomplete
     }
 
     string FullPath(string rel) { return Path.Combine(Root, rel); }
     public static bool IsRunning() { return Process.GetProcessesByName("AMS2").Length + Process.GetProcessesByName("AMS2AVX").Length > 0; }
-    void RequireClosed() { if (!IgnoreRunningGame && IsRunning()) throw new UserError("AMS2 is running. Close the game and try again."); }
+    /// <summary>Car mods (AMS2 Content Manager, "bootfiles") take the physics package out of the game's folder and swap others. Nothing may be read or restored in that state.</summary>
+    public void RequireGameFiles()
+    {
+        foreach (string rel in new string[] { Boot, Persist, Menu })
+        {
+            if (File.Exists(FullPath(rel))) continue; bool mods = File.Exists(FullPath(rel) + ".orig"); if (!mods && File.Exists(CleanPath(rel))) continue; // Car Workshop's own backup: Sync puts it back
+            throw new UserError((mods ? "Car mods are installed in Automobilista 2, and Car Workshop doesn't work together with them yet.\n\nUninstall them in the program you used, such as AMS2 Content Manager, and open Car Workshop again."
+                : "A file is missing from the Automobilista 2 folder: " + Path.GetFileName(rel) + ".\n\nIf you use car mods, uninstall them and open Car Workshop again. If you don't, verify the game files on Steam.") + "\n\nGame folder: " + Root);
+        }
+    }
+    void RequireClosed() { RequireGameFiles(); if (!IgnoreRunningGame && IsRunning()) throw new UserError("AMS2 is running. Close the game and try again."); }
 
     Package OpenPackage(string path)
     {
@@ -71,7 +81,7 @@ class Game
     {
         lock (gate)
         {
-            string c = File.GetLastWriteTimeUtc(CleanPath(Boot)).Ticks + "|" + File.GetLastWriteTimeUtc(CleanPath(Persist)).Ticks + "|" + File.GetLastWriteTimeUtc(CleanPath(Menu)).Ticks;
+            RequireGameFiles(); string c = File.GetLastWriteTimeUtc(CleanPath(Boot)).Ticks + "|" + File.GetLastWriteTimeUtc(CleanPath(Persist)).Ticks + "|" + File.GetLastWriteTimeUtc(CleanPath(Menu)).Ticks;
             if (cars != null && stamp == c) return cars;
             Package boot = Clean(Boot), per = Clean(Persist), menu = Clean(Menu); List<BaseCar> r = new List<BaseCar>();
             foreach (string line in boot.ReadText(@"vehicles\vehiclelist.lst").Split('\n'))
@@ -346,7 +356,7 @@ class Game
     {
         lock (gate)
         {
-            OriginalsState e = Originals(); bool intact = e.changed.All(a => File.Exists(FullPath(a.rel)) && File.Exists(Backup(a.rel)) && Hash(FullPath(a.rel)) == a.hash) && e.loose.Count == 0 && (e.changed.Count == 0 || e.version == OriginalsState.Current); if (!intact) { RequireClosed(); RestoreOriginals(); }
+            RequireGameFiles(); OriginalsState e = Originals(); bool intact = e.changed.All(a => File.Exists(FullPath(a.rel)) && File.Exists(Backup(a.rel)) && Hash(FullPath(a.rel)) == a.hash) && e.loose.Count == 0 && (e.changed.Count == 0 || e.version == OriginalsState.Current); if (!intact) { RequireClosed(); RestoreOriginals(); }
             if (Directory.Exists(OriginalsFolder) && (IgnoreRunningGame || !IsRunning())) foreach (string f in Directory.GetFiles(OriginalsFolder, "*.new")) File.Delete(f);
         }
     }

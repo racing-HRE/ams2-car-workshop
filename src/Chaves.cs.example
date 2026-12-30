@@ -1,9 +1,0 @@
-// Copy this file to Chaves.cs and fill in the 32 package keys.
-// They are published by PCarsTools (https://github.com/Nenkai/PCarsTools, MIT licence), in
-// PCarsTools/Encryption/BPakFileEncryption.cs, set _keys_PC2AndAbove.
-// Write each key as hexadecimal text, in the same order, after the DecryptKey step in that file.
-static class Chaves
-{
-    public static readonly string[] Hex = {
-    };
-}

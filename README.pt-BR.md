@@ -4,7 +4,9 @@
 
 Uma oficina de carros para o Automobilista 2: escolher um carro, ajustar alguns controles e correr com amigos. Ela altera arquivos do próprio jogo e consegue devolver os originais.
 
-**[Manual de uso (PDF, em inglês)](docs/USER-MANUAL.pdf)**
+**[Baixar o OficinaAMS2.exe](https://github.com/racing-HRE/ams2-car-workshop/releases/latest/download/OficinaAMS2.exe)** e ler o **[manual de uso (PDF, em inglês)](docs/USER-MANUAL.pdf)**.
+
+Não precisa instalar: feche o AMS2 e abra o arquivo. O Windows pode avisar que protegeu o PC, porque o arquivo não é assinado. Para abrir, clique em **Mais informações** e depois em **Executar assim mesmo**.
 
 > Dúvidas ou problemas: [abra uma issue](https://github.com/racing-HRE/ams2-car-workshop/issues).
 
@@ -47,11 +49,10 @@ As telas do programa são em inglês.
 
 ## Como compilar
 
-Não há `.exe` pronto aqui. Basta o Windows 10 ou 11: o script usa o compilador C# que já vem no Windows.
+Para criar o programa a partir do código, basta o Windows 10 ou 11: o script usa o compilador C# que já vem no Windows.
 
 1. Baixe ou clone este repositório.
-2. Copie `src\Chaves.cs.example` para `src\Chaves.cs` e preencha as chaves dos pacotes. O arquivo diz onde elas estão publicadas.
-3. No PowerShell, rode `.\compilar.ps1`. Ele cria o `OficinaAMS2.exe`.
+2. No PowerShell, rode `.\compilar.ps1`. Ele cria o `OficinaAMS2.exe`.
 
 ## Código
 
@@ -62,6 +63,7 @@ Não há `.exe` pronto aqui. Basta o Windows 10 ou 11: o script usa o compilador
 | `src/Fisica.cs` | Arquivos de chassi e motor: potência, peso, arrasto, freios e pressão do ar |
 | `src/Pneus.cs` | `tire.bin`, onde fica a aderência dos pneus |
 | `src/Pacote.cs` | Lê e grava os pacotes `.bff` do jogo |
+| `src/Chaves.cs` | As chaves dos pacotes `.bff`, publicadas pelo PCarsTools |
 | `web/` | A tela do programa |
 | `testes/` | Testes. Rodam numa cópia da pasta do jogo, nunca na de verdade |
 | `docs/` | Manual de uso e o script que gera o PDF |
@@ -77,4 +79,4 @@ Assim as mudanças ficariam dentro das regras do próprio jogo: sem arquivo alte
 
 ## Licença
 
-Código e texto sob a licença [MIT](LICENSE). O formato dos pacotes segue o PCarsTools ([licença](THIRD-PARTY.md)). As imagens dos carros pertencem à Reiza Studios e aos fabricantes e aparecem aqui só para mostrar o programa. Projeto da comunidade, sem ligação com a Reiza Studios.
+Código e texto sob a licença [MIT](LICENSE). O formato e as chaves dos pacotes vêm do PCarsTools ([licença](THIRD-PARTY.md)). As imagens dos carros pertencem à Reiza Studios e aos fabricantes e aparecem aqui só para mostrar o programa. Projeto da comunidade, sem ligação com a Reiza Studios.

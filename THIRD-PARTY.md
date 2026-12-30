@@ -1,4 +1,4 @@
-The .bff package format and its encryption in src/Pacote.cs follow PCarsTools
+The .bff package format and encryption in src/Pacote.cs and the keys in src/Chaves.cs come from PCarsTools
 (https://github.com/Nenkai/PCarsTools), under this licence:
 
 MIT License

@@ -4,7 +4,9 @@
 
 A car workshop for Automobilista 2: pick a car, adjust a few sliders and race with friends. It changes the game's own files and can put the originals back.
 
-**[User manual (PDF)](docs/USER-MANUAL.pdf)**
+**[Download OficinaAMS2.exe](https://github.com/racing-HRE/ams2-car-workshop/releases/latest/download/OficinaAMS2.exe)** and read the **[user manual (PDF)](docs/USER-MANUAL.pdf)**.
+
+There is nothing to install: close AMS2 and open the file. Windows may say it protected the PC, because the file isn't signed. To open it, click **More info**, then **Run anyway**.
 
 > Questions or problems: [open an issue](https://github.com/racing-HRE/ams2-car-workshop/issues).
 
@@ -45,11 +47,10 @@ Making a car with custom settings means editing physics files with dozens of tec
 
 ## Build it
 
-There is no ready-made `.exe` here. You need Windows 10 or 11 and nothing else: the script uses the C# compiler that comes with Windows.
+To build the program from the code, you need Windows 10 or 11 and nothing else: the script uses the C# compiler that comes with Windows.
 
 1. Download or clone this repository.
-2. Copy `src\Chaves.cs.example` to `src\Chaves.cs` and fill in the package keys. The file says where they are published.
-3. In PowerShell, run `.\compilar.ps1`. It creates `OficinaAMS2.exe`.
+2. In PowerShell, run `.\compilar.ps1`. It creates `OficinaAMS2.exe`.
 
 ## Code
 
@@ -62,6 +63,7 @@ Comments and most names in the code are in Portuguese. The program's screens are
 | `src/Fisica.cs` | Chassis and engine files: power, weight, drag, brakes and downforce |
 | `src/Pneus.cs` | `tire.bin`, where the tire grip is |
 | `src/Pacote.cs` | Reads and writes the game's `.bff` packages |
+| `src/Chaves.cs` | The keys of the `.bff` packages, published by PCarsTools |
 | `web/` | The program's screen |
 | `testes/` | Tests. They run on a copy of the game's folder, never on the real one |
 | `docs/` | User manual and the script that builds its PDF |
@@ -77,4 +79,4 @@ This would keep the changes inside the game's own rules: no altered files, no ri
 
 ## Licence
 
-Code and text under the [MIT](LICENSE) licence. The package format follows PCarsTools ([licence](THIRD-PARTY.md)). The car images belong to Reiza Studios and to the manufacturers, and appear here only to show the program. Community project, not affiliated with Reiza Studios.
+Code and text under the [MIT](LICENSE) licence. The package format and keys come from PCarsTools ([licence](THIRD-PARTY.md)). The car images belong to Reiza Studios and to the manufacturers, and appear here only to show the program. Community project, not affiliated with Reiza Studios.

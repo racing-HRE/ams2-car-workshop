@@ -1,5 +1,4 @@
-# Package keys and builds stay out of the repository
-src/Chaves.cs
+# Builds stay out of the repository. The .exe is in the releases
 *.exe
 For friends/
 anterior-*/

@@ -43,7 +43,7 @@ Making a car with custom settings means editing physics files with dozens of tec
 
 - Tested in the game: changed originals, copied cars, tire grip, brake force, downforce and the online lobby.
 - A copied car takes about 2 MB, because it reuses the original's 3D model and sounds.
-- It doesn't work together with car mods yet. Uninstall them, for example in AMS2 Content Manager, before opening the workshop.
+- With track mods or older car mods installed, everything works except tire grip. Mods installed without AMS2 Content Manager may have to be uninstalled first.
 
 ## Build it
 

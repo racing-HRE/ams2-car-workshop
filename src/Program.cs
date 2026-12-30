@@ -16,7 +16,7 @@ using System.Web.Script.Serialization;
 #if !HUB
 [assembly: AssemblyTitle("AMS2 Car Workshop")]
 [assembly: AssemblyProduct("AMS2 Car Workshop")]
-[assembly: AssemblyVersion("1.9.2.0")]
+[assembly: AssemblyVersion("1.9.3.0")]
 #endif
 
 class Store
@@ -74,7 +74,7 @@ class Server
             if (p.StartsWith("/api/") && c.Request.Headers["X-Workshop"] != token) { Json(c, 403, new { error = "Open Car Workshop again." }); return; }
             if (p == "/api/state") { Json(c, 200, State()); return; }
             if (p == "/api/cars") { Json(c, 200, game.Cars().Select(Summary).ToList()); return; }
-            if (p == "/api/car") { BaseCar b = game.Car(q["n"]); Json(c, 200, new { car = Summary(b), curve = game.PowerCurve(b), sharedWith = game.SharesWith(b), availableNames = game.NeedsName(b) ? game.AvailableNames().Count : -1, tireEditable = game.CanChangeTire(b), wet = game.ChangesWet(b) }); return; }
+            if (p == "/api/car") { BaseCar b = game.Car(q["n"]); Json(c, 200, new { car = Summary(b), curve = game.PowerCurve(b), sharedWith = game.SharesWith(b), availableNames = game.NeedsName(b) ? game.AvailableNames().Count : -1, tireEditable = game.CanChangeTire(b), wet = game.ChangesWet(b), mods = game.ModsActive }); return; }
             if (c.Request.HttpMethod != "POST") { Json(c, 404, new { error = "Not found." }); return; }
             string body; using (StreamReader r = new StreamReader(c.Request.InputStream, Encoding.UTF8)) body = r.ReadToEnd();
             lock (gate)

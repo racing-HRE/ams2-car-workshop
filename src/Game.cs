@@ -46,19 +46,27 @@ class Game
         List<string> libs = new List<string>(); libs.Add(steam); string v = Path.Combine(steam, @"steamapps\libraryfolders.vdf");
         if (File.Exists(v)) foreach (Match m in Regex.Matches(File.ReadAllText(v), "\"path\"\\s+\"([^\"]+)\"")) libs.Add(m.Groups[1].Value.Replace(@"\\", @"\"));
         List<string> found = libs.Select(l => Path.Combine(l.Replace('/', '\\'), @"steamapps\common\Automobilista 2")).Where(p => File.Exists(Path.Combine(p, Boot))).ToList();
-        return found.FirstOrDefault(p => File.Exists(Path.Combine(p, Persist)) && File.Exists(Path.Combine(p, Menu))) ?? found.FirstOrDefault(); // a leftover folder in another Steam library may be incomplete
+        return found.FirstOrDefault(p => (File.Exists(Path.Combine(p, Persist)) || File.Exists(Path.Combine(p, Persist) + ".orig")) && File.Exists(Path.Combine(p, Menu))) ?? found.FirstOrDefault(); // a leftover folder in another Steam library may be incomplete
     }
 
     string FullPath(string rel) { return Path.Combine(Root, rel); }
     public static bool IsRunning() { return Process.GetProcessesByName("AMS2").Length + Process.GetProcessesByName("AMS2AVX").Length > 0; }
-    /// <summary>Car mods (AMS2 Content Manager, "bootfiles") take the physics package out of the game's folder and swap others. Nothing may be read or restored in that state.</summary>
+    // Track mods and older car mods come with "bootfiles": AMS2 Content Manager renames BOOTFLOW.bff and PHYSICSPERSISTENT.bff to .orig, unpacks both and puts a copy of BOOTSPLASH.bff in place of the first.
+    // Engine and chassis are in packages that bootfiles leave alone, so only the tire grip depends on them.
+    const string CarList = @"vehicles\vehiclelist.lst";
+    string Moved(string rel) { return FullPath(rel) + ".orig"; }
+    bool HasCarList(string path) { if (!File.Exists(path)) return false; try { return OpenPackage(path).Has(CarList); } catch (Exception) { return false; } }
+    /// <summary>Mods took the original packages out of place and kept them.</summary>
+    public bool ModsActive { get { return (!File.Exists(FullPath(Persist)) && File.Exists(Moved(Persist))) || (File.Exists(Moved(Boot)) && !HasCarList(FullPath(Boot))); } }
+    /// <summary>Stops before anything is read or restored when the original packages can't be trusted.</summary>
     public void RequireGameFiles()
     {
+        string folder = "\n\nGame folder: " + Root;
+        if (ModsActive && Originals().changed.Any(x => Same(x.rel, Persist))) throw new UserError("Mods were installed while a configuration with changed tire grip was active.\n\nUninstall the mods, open Car Workshop and click Deactivate all. Then install the mods again." + folder);
         foreach (string rel in new string[] { Boot, Persist, Menu })
         {
-            if (File.Exists(FullPath(rel))) continue; bool mods = File.Exists(FullPath(rel) + ".orig"); if (!mods && File.Exists(CleanPath(rel))) continue; // Car Workshop's own backup: Sync puts it back
-            throw new UserError((mods ? "Car mods are installed in Automobilista 2, and Car Workshop doesn't work together with them yet.\n\nUninstall them in the program you used, such as AMS2 Content Manager, and open Car Workshop again."
-                : "A file is missing from the Automobilista 2 folder: " + Path.GetFileName(rel) + ".\n\nIf you use car mods, uninstall them and open Car Workshop again. If you don't, verify the game files on Steam.") + "\n\nGame folder: " + Root);
+            string p = CleanPath(rel); if (rel == Boot ? HasCarList(p) : File.Exists(p)) continue;
+            throw new UserError("Car Workshop didn't find the original " + Path.GetFileName(rel) + " in the Automobilista 2 folder.\n\nSome mods replace it, mostly tracks and older cars. If you use mods, uninstall them and open Car Workshop again. If you don't, verify the game files on Steam." + folder);
         }
     }
     void RequireClosed() { RequireGameFiles(); if (!IgnoreRunningGame && IsRunning()) throw new UserError("AMS2 is running. Close the game and try again."); }
@@ -312,8 +320,13 @@ class Game
         if (!File.Exists(StateFile)) { cachedState = null; return new OriginalsState(); }
         DateTime t = File.GetLastWriteTimeUtc(StateFile); if (cachedState == null || t != cachedTime) { cachedState = SavedFormat.Serializer().Deserialize<OriginalsState>(File.ReadAllText(StateFile)); cachedTime = t; } return cachedState;
     }
-    /// <summary>Path of the unchanged package: the backup, if Car Workshop changed the one in the game.</summary>
-    string CleanPath(string rel) { if (Originals().changed.Any(x => Same(x.rel, rel)) && File.Exists(Backup(rel))) return Backup(rel); return FullPath(rel); }
+    /// <summary>Path of the unchanged package: the backup, if Car Workshop changed the one in the game, or the one that mods moved.</summary>
+    string CleanPath(string rel)
+    {
+        if (Originals().changed.Any(x => Same(x.rel, rel)) && File.Exists(Backup(rel))) return Backup(rel);
+        if (Same(rel, Persist) && !File.Exists(FullPath(rel)) && File.Exists(Moved(rel))) return Moved(rel);
+        if (Same(rel, Boot) && File.Exists(Moved(rel)) && !HasCarList(FullPath(rel))) return Moved(rel); return FullPath(rel);
+    }
 
     /// <summary>Puts the backed up packages back. If Steam already replaced a package with a new one, the new one stays.</summary>
     void RestoreOriginals()
@@ -366,7 +379,7 @@ class Game
     public bool InGame(Project p) { return p.mode == "copy" ? CopyInstalled(p.id) : OriginalActive(p.id); }
     public void Install(Project p)
     {
-        lock (gate) { RequireClosed(); Validate(p); if (p.mode == "copy") { InstallCopy(p); return; } List<Project> l = Originals().projects.Where(x => x.id != p.id && !Same(x.baseCar, p.baseCar)).ToList(); /* only one configuration at a time changes the same original */ List<Project> before = Originals().projects.ToList(); l.Add(p); CheckNames(l, p); try { ApplyOriginals(l); } catch { ApplyOriginals(before); throw; } }
+        lock (gate) { RequireClosed(); Validate(p); if (ChangesTire(p) && ModsActive) throw new UserError("Tire grip can't be changed while track mods or older car mods are installed. Uninstall them, or set Tire grip to 100%."); if (p.mode == "copy") { InstallCopy(p); return; } List<Project> l = Originals().projects.Where(x => x.id != p.id && !Same(x.baseCar, p.baseCar)).ToList(); /* only one configuration at a time changes the same original */ List<Project> before = Originals().projects.ToList(); l.Add(p); CheckNames(l, p); try { ApplyOriginals(l); } catch { ApplyOriginals(before); throw; } }
     }
     public void Uninstall(string id) { lock (gate) { RequireClosed(); RemoveCopy(id); if (OriginalActive(id)) ApplyOriginals(Originals().projects.Where(x => x.id != id).ToList()); } }
     public void UninstallAll(IEnumerable<string> ids) { lock (gate) { RequireClosed(); foreach (string i in ids) RemoveCopy(i); RestoreOriginals(); } }

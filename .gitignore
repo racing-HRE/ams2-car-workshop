@@ -1,0 +1,5 @@
+# Package keys and builds stay out of the repository
+src/Chaves.cs
+*.exe
+For friends/
+anterior-*/

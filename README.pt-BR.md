@@ -2,20 +2,22 @@
 
 [English](README.md)
 
-Protótipo de uma oficina de carros para o Automobilista 2: escolher um carro, ajustar alguns controles e correr com amigos. Este repositório tem a ideia e as telas. **Não há código nem download**, porque o protótipo altera arquivos do próprio jogo.
+Uma oficina de carros para o Automobilista 2: escolher um carro, ajustar alguns controles e correr com amigos. Ela altera arquivos do próprio jogo e consegue devolver os originais.
 
-> Para ver mais detalhes ou receber o protótipo para teste, [abra uma issue](https://github.com/racing-HRE/ams2-car-workshop/issues).
+**[Manual de uso (PDF, em inglês)](docs/USER-MANUAL.pdf)**
+
+> Dúvidas ou problemas: [abra uma issue](https://github.com/racing-HRE/ams2-car-workshop/issues).
 
 ## O que resolve
 
-Criar um carro com ajustes próprios exige editar arquivos de física com dezenas de campos técnicos e instalar os mesmos arquivos em todos os PCs do lobby. A oficina reduz isso a uma tela com seis controles e um arquivo para enviar aos outros pilotos.
+Criar um carro com ajustes próprios exige editar arquivos de física com dezenas de campos técnicos e instalar os mesmos arquivos em todos os PCs do lobby. A oficina reduz isso a uma tela com oito controles e um arquivo para enviar aos outros pilotos.
 
 ## Recursos
 
 | Recurso | Descrição |
 |---|---|
 | **Cópia ou original** | Cria uma cópia do carro, com nome próprio na lista do jogo, ou altera o original |
-| **Seis controles** | Potência, peso, altura do peso, peso na traseira, resistência do ar e aderência dos pneus, cada um com a descrição do efeito no carro |
+| **Oito controles** | Potência, peso, altura do centro de gravidade, peso na traseira, resistência do ar, aderência dos pneus, força do freio e pressão do ar, cada um com a descrição do efeito no carro |
 | **Curva de potência** | Redesenhada a cada ajuste |
 | **Várias configurações por carro** | Cada uma com a própria chave para ativar e desativar |
 | **Enviar a amigos** | Gera um arquivo único que instala o carro com um botão |
@@ -23,22 +25,46 @@ Criar um carro com ajustes próprios exige editar arquivos de física com dezena
 
 ## Como funciona, passo a passo
 
-**1. Escolha um carro.** São os 536 do jogo, com busca e filtro por categoria. Cada cartão traz a classe, a potência e o peso.
+As telas do programa são em inglês.
 
-![Escolhendo o carro](docs/img/escolher.png)
+**1. Escolha um carro.** São os 536 do jogo, com busca e filtro por classe. Cada cartão traz a classe, a potência e o peso.
 
-**2. Mexa nos controles.** Aqui, um Chevette vai de 113 para 226 hp e perde 50 kg. A marca em cada controle é o valor original, e o gráfico mostra a curva de potência original em cinza e a nova em azul. À esquerda, você escolhe entre criar uma cópia e alterar o original.
+![Escolhendo o carro](docs/manual-images/choose.png)
 
-![Editando um Chevette: potência dobrada e peso menor](docs/img/editar.png)
+**2. Mexa nos controles.** Aqui, um Chevette vai de 113 para 158 hp, com mais aderência, força do freio e pressão do ar. A marca em cada controle é o valor original, e o gráfico mostra a curva de potência original em cinza e a nova em azul.
 
-**3. Ative, ou envie a amigos.** Cada configuração salva tem uma chave para pôr no jogo ou tirar. **Enviar a amigos** cria um arquivo só, com um botão para instalar.
+![Editando um Chevette](docs/manual-images/edit.png)
 
-![Configurações salvas, cada uma com a sua chave](docs/img/lista.png)
+**3. Ative, ou envie a amigos.** Cada configuração salva tem uma chave para pôr no jogo ou tirar. **Send to friends** (enviar a amigos) cria um arquivo só, com um botão para instalar.
+
+![Configurações salvas, cada uma com a sua chave](docs/manual-images/list.png)
 
 ## Situação
 
-- Alterar um carro original funcionou no jogo. A cópia, o lobby online e a aderência dos pneus ainda não foram testados na pista.
+- Alterar um carro original, a aderência dos pneus e a força do freio funcionaram na pista. A pressão do ar ainda não foi confirmada na pista.
+- A cópia e o lobby online ainda não foram testados no jogo.
 - Um carro copiado ocupa cerca de 2 MB, porque reaproveita o modelo 3D e os sons do original.
+
+## Como compilar
+
+Não há `.exe` pronto aqui. Basta o Windows 10 ou 11: o script usa o compilador C# que já vem no Windows.
+
+1. Baixe ou clone este repositório.
+2. Copie `src\Chaves.cs.example` para `src\Chaves.cs` e preencha as chaves dos pacotes. O arquivo diz onde elas estão publicadas.
+3. No PowerShell, rode `.\compilar.ps1`. Ele cria o `OficinaAMS2.exe`.
+
+## Código
+
+| Caminho | Conteúdo |
+|---|---|
+| `src/Programa.cs` | Servidor local, a janela que os amigos veem e o início do programa |
+| `src/Jogo.cs` | Acha o jogo, lista os carros, cria cópias e altera originais |
+| `src/Fisica.cs` | Arquivos de chassi e motor: potência, peso, arrasto, freios e pressão do ar |
+| `src/Pneus.cs` | `tire.bin`, onde fica a aderência dos pneus |
+| `src/Pacote.cs` | Lê e grava os pacotes `.bff` do jogo |
+| `web/` | A tela do programa |
+| `testes/` | Testes. Rodam numa cópia da pasta do jogo, nunca na de verdade |
+| `docs/` | Manual de uso e o script que gera o PDF |
 
 ## Sugestões para o jogo base
 
@@ -51,4 +77,4 @@ Assim as mudanças ficariam dentro das regras do próprio jogo: sem arquivo alte
 
 ## Licença
 
-Texto sob a licença [MIT](LICENSE). As imagens dos carros pertencem à Reiza Studios e aos fabricantes e aparecem aqui só para mostrar a ideia. Projeto da comunidade, sem ligação com a Reiza Studios.
+Código e texto sob a licença [MIT](LICENSE). O formato dos pacotes segue o PCarsTools ([licença](THIRD-PARTY.md)). As imagens dos carros pertencem à Reiza Studios e aos fabricantes e aparecem aqui só para mostrar o programa. Projeto da comunidade, sem ligação com a Reiza Studios.

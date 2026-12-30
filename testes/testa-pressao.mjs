@@ -1,0 +1,15 @@
+import {spawn,execFileSync} from 'node:child_process';import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
+const [exe,jogo,dados]=process.argv.slice(2),porta=8796,U='http://localhost:'+porta;let ok=0,ruim=0,proc,S;const t=(n,c,x='')=>{c?ok++:ruim++;if(!c)console.log('FALHOU',n,x)};
+const anda=(d,r=[])=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);f.isDirectory()?anda(p,r):r.push(p)}return r},foto=()=>JSON.stringify(anda(jogo).sort().map(f=>[f,crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex')]));
+proc=spawn(exe,['--jogo',jogo.replaceAll('/','\\'),'--dados',dados,'--porta',String(porta),'--sem-janela','--ignora-jogo-aberto'],{stdio:'ignore'});for(let i=0;i<60&&!S;i++){await new Promise(r=>setTimeout(r,250));try{S=(await(await fetch(U+'/')).text()).match(/S='([0-9a-f]{32})'/)[1]}catch{}}
+const api=async(u,d)=>{const r=await fetch(U+u,{method:d?'POST':'GET',headers:{'X-Oficina':S},body:d?JSON.stringify(d):undefined}),j=await r.json();return r.ok?j:{erro:j.erro}},ver=()=>execFileSync('./verar.exe',[jogo.replaceAll('/','\\'),'ver']).toString().trim();
+const limpo=foto(),bs=await api('/api/bases'),c=bs.find(b=>b.arq=='Chevette'),al=bs.find(b=>b.arq=='Alpine_A110_GT4_Evo');console.log('original\n'+ver());
+const p=(x={},b=c)=>({carro:{id:'',nome:'Teste ar '+Math.random().toString(36).slice(2,7),baseArq:b.arq,modo:'original',categoria:'',pot:120,kg:b.kg,cg:b.cg,tras:b.tras,ar:b.ar,ader:200,freio:120,down:600,...x},colocar:true}),no=e=>e.carros.filter(q=>q.noJogo).length;
+let e=await api('/api/salvar',p());t('ativa',!e.erro&&no(e)==1,e.erro);const v=ver();console.log('Chevette 600 kg\n'+v);t('nos dois pacotes, somas e ordem',(v.match(/2160,2160,1800,1800 pressao 600 tamanho \d+ somas True ordem True/g)||[]).length==2);
+e=await api('/api/salvar',p({down:900,ader:150,pot:100},al));t('Alpine junto',!e.erro&&no(e)==2,e.erro);
+let x=await api('/api/salvar',p({down:1110}));t('recusa acima do maximo',/between 0 and 1100/.test(x.erro||''),x.erro);x=await api('/api/salvar',p({down:100},al));t('recusa abaixo do original',/between 200 and 1100/.test(x.erro||''),x.erro);
+x=await api('/api/salvar',p({down:300,ader:100,freio:100},bs.find(b=>b.nome=='Formula Junior')));t('carro sem campo recusa',/can't be changed/.test(x.erro||''),x.erro);
+e=await api('/api/tirartodos',{});t('desativar devolve tudo igual',foto()===limpo);
+const s=p();delete s.carro.down;e=await api('/api/salvar',s);t('config antiga fica sem pressao',!e.erro&&(ver().match(/pressao 0 tamanho 5385/g)||[]).length==2,e.erro+ver());await api('/api/tirartodos',{});
+e=await api('/api/salvar',p({modo:'copia',ader:100,categoria:'Amigos'}));t('copia',!e.erro&&no(e)==1,e.erro);const f=anda(jogo).find(q=>/chassis.*cdfbin$/i.test(q));t('chassi da copia cresceu',f&&fs.statSync(f).size>5385&&fs.readFileSync(f).readUInt32LE(8)===fs.statSync(f).size,f);await api('/api/tirartodos',{});t('copia sai inteira',foto()===limpo);
+proc.kill();console.log(`pressao: ${ok} certos, ${ruim} errados`);process.exit(0);

@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- User manual. Same style as the AMS2 Overlay guide: large type, little text. One .pg per A4 page. Build the PDF with docs\manual.ps1. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Car Workshop user manual</title>
+<style>
+:root{--bg:#111317;--card:#1b1f26;--line:#39414d;--fg:#eef1f4;--dim:#b4bcc6;--acc:#1ca6ff}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:0}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:17.5px/1.4 "Segoe UI",system-ui,sans-serif}
+.pg{width:210mm;max-width:100%;margin:0 auto;padding:13mm 14mm}
+h1,h2,h3{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:600;line-height:1.15;margin:0}h1{font-size:46px}h2{font-size:32px;margin-bottom:14px}h3{font-size:22px;margin:18px 0 6px}
+p{margin:0 0 12px}.sub{color:var(--dim);font-size:20px;margin:8px 0 24px}
+ol{list-style:none;margin:0 0 20px;padding:0;counter-reset:n}ol li{counter-increment:n;position:relative;padding:4px 0 4px 50px;margin-bottom:6px}ol li:before{content:counter(n);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:8px;background:var(--acc);color:#04121d;font-weight:700;font-size:20px;line-height:34px;text-align:center}
+b{font-weight:600;color:#fff}code{font:16px Consolas,monospace;background:#0b0d10;border:1px solid var(--line);border-radius:5px;padding:0 6px;overflow-wrap:anywhere}
+img{display:block;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:0 auto}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--dim);font-weight:400;font-size:16px}th,td{padding:6px 16px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child,th:last-child{padding-right:0}td:first-child{font-weight:600}
+.nw{white-space:nowrap}.aviso{background:#2a2410;border:1px solid #6d5a1b;border-radius:8px;padding:14px 18px;margin:18px 0}.aviso p:last-child{margin:0}
+@media print{.pg{height:297mm;overflow:hidden;break-after:page}.pg:last-child{break-after:auto}}
+@media(max-width:700px){.pg{padding:24px 16px}.larga{overflow-x:auto}h1{font-size:36px}}
+</style></head><body>
+
+<section class="pg" id="start"><h1>Car Workshop</h1>
+<p class="sub">Change how a car drives in Automobilista 2, or add a changed copy of it to the game. User manual for version 1.9.</p>
+<h2>Change your first car</h2>
+<ol>
+<li><b>Close AMS2.</b> Car Workshop can’t change the game while it is running.</li>
+<li>Open <code>OficinaAMS2.exe</code>. If it can’t find the game, it asks for the folder where AMS2 is installed.</li>
+<li>Click <b>New configuration</b> and choose a car.</li>
+<li>Choose <b>Create a copy</b> or <b>Change the original</b>, type a name and move the sliders.</li>
+<li>Click <b>Save and activate</b>, then open AMS2.</li>
+</ol>
+<img src="manual-images/list.png" alt="The configuration list, with one active car and two inactive ones" style="width:158mm">
+<div class="aviso"><p><b>Before you race online,</b> turn off every configuration the other drivers don’t have. <b>Deactivate all</b> turns them all off at once.</p></div>
+</section>
+
+<section class="pg" id="modes"><h2>Copy or original?</h2>
+<table><tr><th></th><th>Create a copy</th><th>Change the original</th></tr>
+<tr><td class="nw">In the game</td><td>A new car in the list. The original stays the same.</td><td>The same car, with your changes. Nothing new in the list.</td></tr>
+<tr><td>Tire grip</td><td>Can’t be changed</td><td>Can be changed</td></tr>
+<tr><td>Other cars</td><td>Stay the same</td><td>Cars that use the same engine or chassis may change too. The edit screen names them.</td></tr>
+<tr><td>Class</td><td>The same as the original, or FriendsCars, only for these cars</td><td>The same as the original</td></tr>
+<tr><td class="nw">How many</td><td>Several copies of the same car can be active</td><td>One active configuration per car. Turning one on turns the other off.</td></tr></table>
+<h3>The edit screen</h3>
+<img src="manual-images/edit.png" alt="Edit screen: car, type of change, name and power chart on the left, eight sliders on the right" style="height:134mm">
+<p style="margin-top:14px">The mark on each slider is the car’s original value. <b>Reset</b> takes one slider back to it, and <b>Reset all to original</b> takes all of them back.</p>
+</section>
+
+<section class="pg" id="sliders"><h2>What each slider does</h2>
+<div class="larga"><table><tr><th>Slider</th><th>When you raise it</th><th>Range</th></tr>
+<tr><td class="nw">Power</td><td>Faster acceleration and top speed. Turbo cars show a percentage instead of hp.</td><td>25% to 400% of the original</td></tr>
+<tr><td>Weight</td><td>Slower acceleration, longer braking and less speed in corners</td><td>40% to 250% of the original</td></tr>
+<tr><td>Center of gravity height</td><td>More body roll. The car can tip over in fast corners.</td><td>10 cm to twice the original, or 120 cm if that is more</td></tr>
+<tr><td class="nw">Rear weight</td><td>The rear slides more easily</td><td>25% to 75% of the weight</td></tr>
+<tr><td class="nw">Air drag</td><td>Slower on the straights</td><td>0.05 to twice the original, or 1.50 if that is more</td></tr>
+<tr><td class="nw">Tire grip</td><td>More grip in corners. Braking improves much less.</td><td>30% to 400%. Locked on a few cars.</td></tr>
+<tr><td class="nw">Brake force</td><td>Shorter braking, until the wheels lock</td><td>30% to 500%, less on a few cars</td></tr>
+<tr><td class="nw">Downforce</td><td>More grip and later wheel lock at high speed, almost nothing in slow corners. The value is the load at 200 km/h.</td><td>From the original up to 1,100 kg, or 500 kg above the original if that is more</td></tr></table></div>
+<h3>If the car doesn’t feel right</h3>
+<table><tr><td>The wheels lock</td><td>Lower Brake force, or raise Tire grip or Downforce</td></tr>
+<tr><td>It brakes too little and the wheels don’t lock</td><td>Raise Brake force</td></tr>
+<tr><td>It tips over</td><td>Lower Center of gravity height or Tire grip</td></tr>
+<tr><td>The rear slides</td><td>Lower Rear weight</td></tr>
+<tr><td>It scrapes the ground at high speed</td><td>Lower Downforce</td></tr></table>
+<p style="margin-top:14px">Change one slider at a time and drive a few laps before the next one.</p>
+</section>
+
+<section class="pg" id="friends"><h2>Race with friends</h2>
+<p>Everyone in the lobby needs the same configuration.</p>
+<h3>You</h3>
+<ol><li>Click <b>Send to friends</b> on the configuration. The <code>For friends</code> folder opens with a file named <code>Install</code> plus the name of your configuration.</li>
+<li>Send that file to each driver. If you change the configuration later, send a new file.</li></ol>
+<h3>Your friends</h3>
+<ol><li>Close AMS2 and open the file. They don’t need Car Workshop.</li>
+<li>Click <b>Add to the game</b>, wait for “Done” and open AMS2.</li>
+<li>After the event, close AMS2, open the file again and click <b>Remove from the game</b>.</li></ol>
+<img src="manual-images/friend.png" alt="The window your friends see, with the button Add to the game" style="width:96mm">
+<div class="aviso"><p>Windows may say it protected the PC, because the file isn’t signed. If it came from someone you trust, click <b>More info</b>, then <b>Run anyway</b>.</p></div>
+<h3>Your list</h3>
+<table><tr><td class="nw">Active / Inactive</td><td>Puts the configuration in the game or takes it out. Your settings stay saved.</td></tr>
+<tr><td class="nw">Save as new</td><td>On the edit screen, keeps the old configuration and saves this one separately</td></tr>
+<tr><td>Delete</td><td>Deletes the configuration and takes it out of the game. <b>Undo</b> shows for 10 seconds and brings it back inactive.</td></tr></table>
+</section>
+
+<section class="pg" id="problems"><h2>If something goes wrong</h2>
+<table><tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>AMS2 is running</td><td>Close the game and try again.</td></tr>
+<tr><td>Windows didn’t allow writing to the AMS2 folder</td><td>Close the game and Steam, then try again.</td></tr>
+<tr><td>Only 3 cars that share their tire can have the grip changed</td><td>Deactivate one of the cars named in the message, or set Tire grip to 100% on this one.</td></tr>
+<tr><td>Two configurations use the same game part</td><td>Deactivate one of them, or use Create a copy.</td></tr>
+<tr><td>Car Workshop was closed</td><td>Open the program again. It closes by itself after 5 minutes without use.</td></tr>
+<tr><td>The game closes or freezes with a changed car</td><td>Close the game and deactivate that configuration.</td></tr>
+<tr><td>A configuration is off after an AMS2 update</td><td>The update replaced the game files. Activate it again.</td></tr></table>
+<h3>Put the game back to normal</h3>
+<ol><li>Close AMS2 and click <b>Deactivate all</b>. The original files go back to their place.</li>
+<li>If the game still has a problem, open Steam, right-click Automobilista 2, choose <b>Properties</b>, then <b>Installed Files</b>, and verify the game files.</li></ol>
+<h3>Where your files are</h3>
+<table><tr><td class="nw">Configurations</td><td><code>%LOCALAPPDATA%\OficinaAMS2\carros.json</code></td></tr>
+<tr><td class="nw">Files for friends</td><td><code>For friends</code>, next to the program</td></tr>
+<tr><td class="nw">Original game files</td><td><code>UserData\OficinaAMS2</code>, inside the AMS2 folder. Don’t delete it while a configuration is active.</td></tr></table>
+<h3>Remove Car Workshop</h3>
+<p>Click <b>Deactivate all</b> first, then delete the program’s folder.</p>
+</section>
+</body></html>

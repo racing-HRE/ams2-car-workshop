@@ -2,45 +2,69 @@
 
 [Português](README.pt-BR.md)
 
-Prototype of a car workshop for Automobilista 2: pick a car, adjust a few sliders and race with friends. This repository has the idea and the screens. **There is no code and no download**, because the prototype changes the game's own files.
+A car workshop for Automobilista 2: pick a car, adjust a few sliders and race with friends. It changes the game's own files and can put the originals back.
 
-> For more details or to receive the prototype for testing, [open an issue](https://github.com/racing-HRE/ams2-car-workshop/issues).
+**[User manual (PDF)](docs/USER-MANUAL.pdf)**
+
+> Questions or problems: [open an issue](https://github.com/racing-HRE/ams2-car-workshop/issues).
 
 ## What it solves
 
-Making a car with custom settings means editing physics files with dozens of technical fields and installing the same files on every PC in the lobby. The workshop reduces that to one screen with six sliders and one file to send to the other drivers.
+Making a car with custom settings means editing physics files with dozens of technical fields and installing the same files on every PC in the lobby. The workshop reduces that to one screen with eight sliders and one file to send to the other drivers.
 
 ## Features
 
 | Feature | Description |
 |---|---|
 | **Copy or original** | Creates a copy of the car, with its own name in the game's list, or changes the original |
-| **Six sliders** | Power, weight, height of the weight, weight on the rear, air resistance and tyre grip, each with a description of its effect on the car |
+| **Eight sliders** | Power, weight, center of gravity height, rear weight, air drag, tire grip, brake force and downforce, each with a description of its effect on the car |
 | **Power curve** | Redrawn with every adjustment |
-| **Several setups per car** | Each with its own switch to turn it on and off |
+| **Several configurations per car** | Each with its own switch to turn it on and off |
 | **Send to friends** | Creates a single file that installs the car with one button |
 | **Undo** | Puts the game's original files back |
 
 ## How it works, step by step
 
-The screens are in Brazilian Portuguese.
+**1. Choose a car.** The 536 cars in the game, with search and class filter. Each card has the class, the power and the weight.
 
-**1. Choose a car.** The 536 cars in the game, with search and category filter. Each card has the class, the power and the weight.
+![Choosing the car](docs/manual-images/choose.png)
 
-![Choosing the car](docs/img/escolher.png)
+**2. Move the sliders.** Here a Chevette goes from 113 to 158 hp, with more tire grip, brake force and downforce. The mark on each slider is the original value, and the graph shows the original power curve in grey and the new one in blue.
 
-**2. Move the sliders.** Here a Chevette goes from 113 to 226 hp and loses 50 kg. The mark on each slider is the original value, and the graph shows the original power curve in grey and the new one in blue. On the left you choose between creating a copy and changing the original.
+![Editing a Chevette](docs/manual-images/edit.png)
 
-![Editing a Chevette: power doubled, weight reduced](docs/img/editar.png)
+**3. Turn it on, or send it to friends.** Each saved configuration has a switch to put it in the game or take it out. **Send to friends** creates a single file with one button to install.
 
-**3. Turn it on, or send it to friends.** Each saved setup has a switch to put it in the game or take it out. **Enviar a amigos** (send to friends) creates a single file with one button to install.
-
-![Saved setups, each with its switch](docs/img/lista.png)
+![Saved configurations, each with its switch](docs/manual-images/list.png)
 
 ## Status
 
-- Changing an original car worked in the game. The copy, the online lobby and the tyre grip have not been tested on track yet.
+- Changing an original car, tire grip and brake force worked on track. Downforce has not been confirmed on track yet.
+- The copy and the online lobby have not been tested in the game yet.
 - A copied car takes about 2 MB, because it reuses the original's 3D model and sounds.
+
+## Build it
+
+There is no ready-made `.exe` here. You need Windows 10 or 11 and nothing else: the script uses the C# compiler that comes with Windows.
+
+1. Download or clone this repository.
+2. Copy `src\Chaves.cs.example` to `src\Chaves.cs` and fill in the package keys. The file says where they are published.
+3. In PowerShell, run `.\compilar.ps1`. It creates `OficinaAMS2.exe`.
+
+## Code
+
+Comments and most names in the code are in Portuguese. The program's screens are in English.
+
+| Path | Contents |
+|---|---|
+| `src/Programa.cs` | Local server, the window friends see and the start of the program |
+| `src/Jogo.cs` | Finds the game, lists the cars, creates copies and changes originals |
+| `src/Fisica.cs` | Chassis and engine files: power, weight, drag, brakes and downforce |
+| `src/Pneus.cs` | `tire.bin`, where the tire grip is |
+| `src/Pacote.cs` | Reads and writes the game's `.bff` packages |
+| `web/` | The program's screen |
+| `testes/` | Tests. They run on a copy of the game's folder, never on the real one |
+| `docs/` | User manual and the script that builds its PDF |
 
 ## Suggestions for the base game
 
@@ -53,4 +77,4 @@ This would keep the changes inside the game's own rules: no altered files, no ri
 
 ## Licence
 
-Text under the [MIT](LICENSE) licence. The car images belong to Reiza Studios and to the manufacturers, and appear here only to show the idea. Community project, not affiliated with Reiza Studios.
+Code and text under the [MIT](LICENSE) licence. The package format follows PCarsTools ([licence](THIRD-PARTY.md)). The car images belong to Reiza Studios and to the manufacturers, and appear here only to show the program. Community project, not affiliated with Reiza Studios.

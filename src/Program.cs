@@ -16,7 +16,7 @@ using System.Web.Script.Serialization;
 #if !HUB
 [assembly: AssemblyTitle("AMS2 Car Workshop")]
 [assembly: AssemblyProduct("AMS2 Car Workshop")]
-[assembly: AssemblyVersion("1.9.3.0")]
+[assembly: AssemblyVersion("1.9.4.0")]
 #endif
 
 class Store
@@ -35,7 +35,7 @@ class Store
 class Server
 {
     readonly Game game; readonly Store store; readonly HttpListener http = new HttpListener(); readonly string token = Guid.NewGuid().ToString("N"); public readonly string Page; readonly JavaScriptSerializer js = new JavaScriptSerializer(); readonly object gate = new object();
-    readonly string exportFolder; DateTime last = DateTime.UtcNow; public readonly int Port; int busy; bool leaving; public bool Alive { get { return busy > 0 || (DateTime.UtcNow - last).TotalSeconds < (leaving ? 8 : 300); } }
+    readonly string exportFolder; DateTime last = DateTime.UtcNow; public readonly int Port; int busy; bool leaving; readonly HashSet<string> windows = new HashSet<string>(); /* the program stays open as long as one of its windows, also while the player is in the game */ public bool Alive { get { if (busy > 0) return true; int open; lock (windows) open = windows.Count; return (DateTime.UtcNow - last).TotalSeconds < (open > 0 ? 43200 : leaving ? 8 : 300); } }
 
     public Server(Game j, Store g, int port, string exportTo)
     {
@@ -69,7 +69,7 @@ class Server
             string host = c.Request.Headers["Host"] ?? ""; if (host != "localhost:" + Port) { Json(c, 403, new { error = "Address refused." }); return; }
             string p = c.Request.Url.AbsolutePath; System.Collections.Specialized.NameValueCollection q = c.Request.QueryString;
             if (p == "/") { Send(c, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Page)); return; }
-            if (p == "/exit" && q["s"] == token) { Json(c, 200, new { ok = true }); leaving = true; return; }
+            if ((p == "/open" || p == "/exit") && q["s"] == token) { Json(c, 200, new { ok = true }); string w = q["w"] ?? ""; lock (windows) { if (p == "/open") windows.Add(w); else { windows.Remove(w); leaving = windows.Count == 0; } } return; }
             if (p == "/picture") { byte[] b = game.PicturePng(game.Car(q["n"]), q["g"] == "1" ? 1 : 2); if (b == null) Json(c, 404, new { error = "No picture." }); else Send(c, 200, "image/png", b); return; }
             if (p.StartsWith("/api/") && c.Request.Headers["X-Workshop"] != token) { Json(c, 403, new { error = "Open Car Workshop again." }); return; }
             if (p == "/api/state") { Json(c, 200, State()); return; }
@@ -85,7 +85,7 @@ class Server
                 if (p == "/api/uninstall") { if (!Regex.IsMatch(id ?? "", "^[A-Za-z0-9_]+$")) throw new UserError("Car not found."); game.Uninstall(id); Json(c, 200, State()); return; }
                 if (p == "/api/uninstallall") { game.UninstallAll(store.Projects.Select(x => x.id).Concat(game.OtherCopies(store.Projects.Select(x => x.id))).ToList()); Json(c, 200, State()); return; }
                 if (p == "/api/delete") { Project x = Find(id); if (game.InGame(x)) game.Uninstall(x.id); store.Projects.Remove(x); store.Save(); Json(c, 200, State()); return; }
-                if (p == "/api/export") { Project x = Find(id); game.Validate(x); string a = FriendFile.Export(exportFolder, x); try { Process.Start("explorer.exe", "/select,\"" + a + "\""); } catch { } Json(c, 200, new { fileName = Path.GetFileName(a) }); return; }
+                if (p == "/api/export") { Project x = Find(id); game.Validate(x); string a = FriendFile.Export(exportFolder, x, game.Label(x)); try { Process.Start("explorer.exe", "/select,\"" + a + "\""); } catch { } Json(c, 200, new { fileName = Path.GetFileName(a) }); return; }
             }
             Json(c, 404, new { error = "Not found." });
         }
@@ -105,7 +105,7 @@ class Server
     object SaveCar(string body)
     {
         SaveRequest d = js.Deserialize<SaveRequest>(body); Project n = d.car; game.Validate(n); Project a = string.IsNullOrEmpty(n.id) ? null : Find(n.id); bool wasActive = a != null && game.InGame(a);
-        if (store.Projects.Any(x => x != a && string.Equals(x.name, n.name, StringComparison.OrdinalIgnoreCase))) throw new UserError("You already have a configuration with this name.");
+        if (store.Projects.Any(x => x != a && string.Equals(x.baseCar, n.baseCar, StringComparison.OrdinalIgnoreCase) && string.Equals(x.name, n.name, StringComparison.OrdinalIgnoreCase))) throw new UserError("This car already has a configuration with this name.");
         if (a == null) { n.id = store.NewId(n.name); n.number = store.NewNumber(); } else n.number = a.number;
         if (wasActive) game.Uninstall(a.id); // the mode may have changed
         if (a == null) store.Projects.Add(n); else store.Projects[store.Projects.IndexOf(a)] = n; store.Save();
@@ -117,9 +117,9 @@ class Server
 static class FriendFile
 {
     static readonly byte[] Marker = Encoding.ASCII.GetBytes("AMS2-CAR-WORKSHOP-1");
-    public static string Export(string folder, Project p)
+    public static string Export(string folder, Project p, string label)
     {
-        byte[] exe = WithoutPayload(Template()), c = Encoding.UTF8.GetBytes(SavedFormat.Serializer().Serialize(new List<Project> { p })); Directory.CreateDirectory(folder); string a = Path.Combine(folder, "Install " + p.name.Trim('.', ' ') + ".exe");
+        byte[] exe = WithoutPayload(Template()), c = Encoding.UTF8.GetBytes(SavedFormat.Serializer().Serialize(new List<Project> { p })); Directory.CreateDirectory(folder); string a = Path.Combine(folder, "Install " + Regex.Replace(label, "[\\\\/:*?\"<>|]", " ").Trim('.', ' ') + ".exe");
         using (FileStream f = File.Create(a)) { f.Write(exe, 0, exe.Length); f.Write(c, 0, c.Length); f.Write(BitConverter.GetBytes(c.Length), 0, 4); f.Write(Marker, 0, Marker.Length); } return a;
     }
     /// <summary>The program that goes to friends. In the hub, it is Car Workshop alone, stored inside it.</summary>

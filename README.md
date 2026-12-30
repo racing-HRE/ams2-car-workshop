@@ -21,13 +21,13 @@ Making a car with custom settings means editing physics files with dozens of tec
 | **Copy or original** | Creates a copy of the car, with its own name in the game's list, or changes the original |
 | **Eight sliders** | Power, weight, center of gravity height, rear weight, air drag, tire grip, brake force and downforce, each with a description of its effect on the car |
 | **Power curve** | Redrawn with every adjustment |
-| **Several configurations per car** | Each with its own switch to turn it on and off |
+| **Several configurations per car** | Each with its own switch to turn it on and off, in a list with search and filters |
 | **Send to friends** | Creates a single file that installs the car with one button |
 | **Undo** | Puts the game's original files back |
 
 ## How it works, step by step
 
-**1. Choose a car.** The 536 cars in the game, with search and class filter. Each card has the class, the power and the weight.
+**1. Choose a car.** All the cars in the game, with search and class filter. Each card has the class, the power and the weight.
 
 ![Choosing the car](docs/manual-images/choose.png)
 

@@ -204,10 +204,12 @@ class Game
         t[Tires.TireBin] = Tires.MakeOwn(tb, b.Tire, name, k); t[TireFile(name)] = per.Read(TireFile(b.Tire)); t[rv] = ix.Build(PathHash.Of(rv));
     }
     /// <summary>Before touching the game: is there a free name for every car that needs one?</summary>
+    /// <summary>Different cars may have configurations with the same name, so messages also say which car.</summary>
+    public string Label(Project p) { try { return p.name + " (" + Car(p.baseCar).Name.Trim() + ")"; } catch (UserError) { return p.name; } }
     void CheckNames(List<Project> l, Project p)
     {
         List<Project> e = l.Where(x => ChangesTire(x) && NeedsName(Car(x.baseCar))).ToList(); int n = AvailableNames().Count; if (e.Count <= n) return; if (n == 0) throw new UserError("Tire grip can't be changed on this car in this version of the game.");
-        throw new UserError("Only " + n + (n == 1 ? " car that shares its tire" : " cars that share their tire") + " can have the grip changed at the same time. Deactivate one of these first: " + string.Join(", ", e.Where(x => x.id != p.id).Select(x => x.name).ToArray()) + ".");
+        throw new UserError("Only " + n + (n == 1 ? " car that shares its tire" : " cars that share their tire") + " can have the grip changed at the same time. Deactivate one of these first: " + string.Join(", ", e.Where(x => x.id != p.id).Select(x => Label(x)).ToArray()) + ".");
     }
 
     // ------------------------------------------------------------------ way 1: new car, copied from the original
@@ -351,7 +353,7 @@ class Game
              t[pk] = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
             foreach (KeyValuePair<string, byte[]> k in new Dictionary<string, byte[]> { { EngineFile(b.Engine), mo }, { ChassisFile(b.Chassis), ch } })
             {
-                string o; if (owner.TryGetValue(k.Key, out o)) throw new UserError("\"" + p.name + "\" and \"" + o + "\" use the same game part. Deactivate one of them or use a copy."); owner[k.Key] = p.name; t[Menu][k.Key] = k.Value; if (OpenPackage(FullPath(pk)).Has(k.Key)) t[pk][k.Key] = k.Value;
+                string o; if (owner.TryGetValue(k.Key, out o)) throw new UserError(Label(p) + " and " + o + " use the same game part. Deactivate one of them or use a copy."); owner[k.Key] = Label(p); t[Menu][k.Key] = k.Value; if (OpenPackage(FullPath(pk)).Has(k.Key)) t[pk][k.Key] = k.Value;
             }
             if (ChangesTire(p)) { if (!t.ContainsKey(Persist)) t[Persist] = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase); PutTire(t[Persist], p, b, freeNames); }
         }

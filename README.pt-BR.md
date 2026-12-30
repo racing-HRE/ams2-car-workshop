@@ -21,7 +21,7 @@ Criar um carro com ajustes próprios exige editar arquivos de física com dezena
 | **Cópia ou original** | Cria uma cópia do carro, com nome próprio na lista do jogo, ou altera o original |
 | **Oito controles** | Potência, peso, altura do centro de gravidade, peso na traseira, resistência do ar, aderência dos pneus, força do freio e pressão do ar, cada um com a descrição do efeito no carro |
 | **Curva de potência** | Redesenhada a cada ajuste |
-| **Várias configurações por carro** | Cada uma com a própria chave para ativar e desativar |
+| **Várias configurações por carro** | Cada uma com a própria chave para ativar e desativar, numa lista com busca e filtros |
 | **Enviar a amigos** | Gera um arquivo único que instala o carro com um botão |
 | **Desfazer** | Devolve os arquivos originais do jogo |
 
@@ -29,7 +29,7 @@ Criar um carro com ajustes próprios exige editar arquivos de física com dezena
 
 As telas do programa são em inglês.
 
-**1. Escolha um carro.** São os 536 do jogo, com busca e filtro por classe. Cada cartão traz a classe, a potência e o peso.
+**1. Escolha um carro.** São todos os do jogo, com busca e filtro por classe. Cada cartão traz a classe, a potência e o peso.
 
 ![Escolhendo o carro](docs/manual-images/choose.png)
 
